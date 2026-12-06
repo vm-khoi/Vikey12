@@ -1,6 +1,6 @@
-# Acknowledgements
+# Vikey12 acknowledgements
 
-Vikey is built on the code and data below. The app contains only word statistics counted from the data, never the text itself.
+Vikey12 is built on the code and data below. The macOS app contains word statistics counted from the data, never the text itself. The removed mobile, desktop and website ports are not part of this repository.
 
 ## Code
 
@@ -11,7 +11,7 @@ Vikey is built on the code and data below. The app contains only word statistics
 
 ## Word data (counted into the app)
 
-Only frequency counts, word-pair and word-triple counts, a list of English word forms, and a small next-word network trained on the FineWeb and Reddit text below are built in.
+Only frequency counts, word-pair and word-triple counts, a list of English word forms, and frequency/bigram/trigram counts derived from the text below are built in.
 
 - [FrequencyWords (OpenSubtitles 2018)](https://github.com/hermitdave/FrequencyWords), Hermit Dave (CC BY-SA 4.0)
 - [SCOWL / English Speller Database](https://github.com/en-wl/wordlist), en_US Hunspell dictionary, English word forms (plurals, verb forms). Copyright 2000-2026 by Kevin Atkinson. Permission to use, copy, modify, distribute, and sell any part of the English Speller Database (ESDB, previously known as SCOWLv2), or word lists created from it, is hereby granted without fee, provided that the above copyright notice appears in all copies and that both the above copyright notice and this notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this database for any purpose. It is provided "as is" without express or implied warranty.
@@ -19,7 +19,7 @@ Only frequency counts, word-pair and word-triple counts, a list of English word 
 - [HPLT v2](https://hplt-project.org), High Performance Language Technologies (CC0)
 - [MADLAD-400](https://huggingface.co/datasets/allenai/MADLAD-400), Google (ODC-By 1.0)
 - [Reddit comments](https://huggingface.co/datasets/tensorshield/reddit_dataset_157), tensorshield/reddit_dataset_157 (MIT)
-- [Vietnamese forums and reader comments](https://vikey.app/acknowledgements), VnExpress, Tuổi Trẻ, Tinhte, Otofun, Dạy Nhau Học (word statistics)
+- [Vietnamese forums and reader comments](https://github.com/vm-khoi/Vikey12/blob/main/ACKNOWLEDGEMENTS.md), VnExpress, Tuổi Trẻ, Tinhte, Otofun, Dạy Nhau Học (word statistics)
 - [Emoji names and keywords (CLDR)](https://cldr.unicode.org), Unicode, Inc. (Unicode License v3)
 - [Emojibase](https://emojibase.dev), Miles Johnson (MIT)
 
@@ -35,5 +35,5 @@ Used only to measure and tune accuracy.
 - [GitHub Typo Corpus](https://github.com/mhagiwara/github-typo-corpus), Hagiwara & Mita, LREC 2020 (research use)
 - [Birkbeck spelling error corpus](https://www.dcs.bbk.ac.uk/~roger/corpora.html), Roger Mitton (free to use)
 - [Lists of common misspellings](https://en.wikipedia.org/wiki/Wikipedia:Lists_of_common_misspellings), Wikipedia (CC BY-SA 4.0)
-- [Hacker News](https://news.ycombinator.com) comments (the suggestion bar benchmark, Tools/suggest)
+- [Hacker News](https://news.ycombinator.com) comments (historical suggestion-bar benchmark; removed from the macOS-only repository)
 

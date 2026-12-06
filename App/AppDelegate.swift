@@ -12,15 +12,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var frontmostAppName: String?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Migration.fromVikeyIfNeeded()
         #if DEBUG
         // before anything else: no event tap, no windows, no focus taken (it runs while others use the Mac)
         if let dir = UserDefaults.standard.string(forKey: "emojiSelfTest") { EmojiSelfTest.run(dir: dir); return }
         if let dir = UserDefaults.standard.string(forKey: "renderMainWindow") { MainWindowProposals.run(dir: dir); return }
-        if UserDefaults.standard.bool(forKey: "crashSelfTest") { fatalError("Vikey crash self-test") }   // -crashSelfTest YES
         #endif
         Preferences.removeLegacyTypingLogData()
         Migration.fromOpenKeyIfNeeded()
-        // people who already use Vikey (permission granted) don't get the first-run guide on update
+        // people who already use Vikey12 (permission granted) don't get the first-run guide on update
         if UserDefaults.standard.object(forKey: OnboardingView.doneKey) == nil && VikeyCore.isAccessibilityTrusted() {
             UserDefaults.standard.set(true, forKey: OnboardingView.doneKey)
         }
@@ -29,7 +29,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         installStatusMenu()
         DispatchQueue.main.async { [weak self] in self?.removeFullScreenMenuItems() }
         EmojiPicker.shared.install()
-        CrashReporter.checkAtLaunch()          // after a crash: ask to send the report (never typed text)
         if UserDefaults.standard.bool(forKey: "showOnboarding") { OnboardingWindow.show() }   // -showOnboarding YES (screenshots)
         if UserDefaults.standard.bool(forKey: "showAbout") { AboutPanel.show() }             // -showAbout YES (screenshots)
         if UserDefaults.standard.bool(forKey: "showMain") { Windows.main.show() }           // -showMain YES (screenshots)
@@ -51,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 // Use the app carried by the activation notification. frontmostApplication can
-                // already be Vikey when its own window activates, which would leave the old
+                // already be Vikey12 when its own window activates, which would leave the old
                 // app name stuck in the menu.
                 let activatedApp = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
                     ?? notification.object as? NSRunningApplication
@@ -77,7 +76,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func installStatusMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.image = MenuBarIcon.image(vietnamese: AppState.shared.language == 1)
-        item.button?.toolTip = "Vikey"
+        item.button?.toolTip = "Vikey12"
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -101,7 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @MainActor
     func menuNeedsUpdate(_ menu: NSMenu) {
-        // The status-item menu can be opened without activating Vikey. Refresh here as well
+        // The status-item menu can be opened without activating Vikey12. Refresh here as well
         // as on workspace notifications so the label always reflects the app the user was
         // working in immediately before opening the menu.
         rememberFrontmostApplication(NSWorkspace.shared.frontmostApplication)
@@ -111,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         languageMenuItem = languageItem
         menu.addItem(languageItem)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Mở Vikey", action: #selector(openMainWindow(_:)), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Mở Vikey12", action: #selector(openMainWindow(_:)), keyEquivalent: ""))
         let enabled = UserDefaults.standard.integer(forKey: PrefKey.autoSwitch) == 1
         let autoItem = NSMenuItem(title: "Tự chuyển Anh/Việt", action: #selector(toggleAutoSwitch(_:)), keyEquivalent: "")
         autoItem.target = self
@@ -136,7 +135,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @MainActor @objc private func openMainWindow(_ sender: NSMenuItem) {
         // A short delay lets AppKit finish the status-menu tracking loop before changing
-        // Vikey's activation policy and presenting a normal application window.
+        // Vikey12's activation policy and presenting a normal application window.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
             Task { @MainActor in Windows.main.show() }
         }
@@ -170,7 +169,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// Opening Vikey again while it runs (Finder, Spotlight, Dock) shows the main window.
+    /// Opening Vikey12 again while it runs (Finder, Spotlight, Dock) shows the main window.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if AppState.shared.needsOnboarding { OnboardingWindow.show() } else { Windows.main.show() }
         return false

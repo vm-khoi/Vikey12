@@ -12,7 +12,7 @@ extern NSNotificationName const VikeyLanguageDidChangeNotification;
 
 @interface VikeyCore : NSObject
 
-/// Vikey needs Accessibility permission to read and rewrite keystrokes.
+/// Vikey12 needs Accessibility permission to read and rewrite keystrokes.
 + (BOOL)isAccessibilityTrusted;
 /// Shows macOS's native Accessibility permission prompt without opening System Settings automatically.
 + (void)requestAccessibility;
@@ -23,7 +23,7 @@ extern NSNotificationName const VikeyLanguageDidChangeNotification;
 
 /// 1 = Vietnamese, 0 = English.
 + (int)language;
-/// A language change made by the user from Vikey's UI (menu bar or settings).
+/// A language change made by the user from Vikey12's UI (menu bar or settings).
 + (void)setLanguageByUser:(int)language;
 
 /// Re-reads settings from UserDefaults into the engine after the UI changed one.

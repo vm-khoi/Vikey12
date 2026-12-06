@@ -50,7 +50,7 @@ enum Preferences {
 }
 
 enum LaunchAtLogin {
-    private static let legacyHelperIdentifier = "com.devuap.vikey.loginhelper"
+    private static let legacyHelperIdentifier = "com.vikey.monterey.loginhelper"
     private static let legacyEnabledKey = "LaunchAtLoginLegacyEnabled"
 
     static var isSupported: Bool { true }
@@ -79,7 +79,7 @@ enum LaunchAtLogin {
         if on {
             let helperURL = Bundle.main.bundleURL
                 .appendingPathComponent("Contents/Library/LoginItems", isDirectory: true)
-                .appendingPathComponent("VikeyLoginHelper.app", isDirectory: true)
+                .appendingPathComponent("Vikey12LoginHelper.app", isDirectory: true)
             guard FileManager.default.fileExists(atPath: helperURL.path),
                   let helperBundle = Bundle(url: helperURL),
                   helperBundle.bundleIdentifier == legacyHelperIdentifier,

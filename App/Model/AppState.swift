@@ -23,7 +23,7 @@ final class AppState: ObservableObject {
         }
     }
 
-    /// Starts the keyboard core and keeps checking permission for the entire time Vikey is running.
+    /// Starts the keyboard core and keeps checking permission for the entire time Vikey12 is running.
     func startIfPossible() {
         updateAccessibilityState()
         guard permissionTimer == nil else { return }

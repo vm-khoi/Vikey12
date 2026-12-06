@@ -1,25 +1,24 @@
-name: Vikey
+name: Vikey12
 options:
-  bundleIdPrefix: com.devuap
+  bundleIdPrefix: com.vikey.monterey
   deploymentTarget:
     macOS: "12.0"
   createIntermediateGroups: true
 settings:
   base:
-    DEVELOPMENT_TEAM: 3H6967F79Y
     SWIFT_VERSION: "5.10"
     CLANG_CXX_LANGUAGE_STANDARD: c++17
-    MARKETING_VERSION: "1.0.34"
-    CURRENT_PROJECT_VERSION: "36"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 targets:
-  Vikey:
+  Vikey12:
     type: application
     platform: macOS
     dependencies:
       - sdk: Carbon.framework
       - sdk: ApplicationServices.framework
-      - target: VikeyLoginHelper
+      - target: Vikey12LoginHelper
         link: false
         embed: true
         codeSign: true
@@ -31,21 +30,21 @@ targets:
         basedOnDependencyAnalysis: false
         script: |
           set -euo pipefail
-          helper_source="${BUILT_PRODUCTS_DIR}/VikeyLoginHelper.app"
-          helper_destination="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LoginItems/VikeyLoginHelper.app"
+          helper_source="${BUILT_PRODUCTS_DIR}/Vikey12LoginHelper.app"
+          helper_destination="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Library/LoginItems/Vikey12LoginHelper.app"
           if [ ! -d "$helper_source" ]; then
-            echo "error: VikeyLoginHelper.app was not built at $helper_source"
+            echo "error: Vikey12LoginHelper.app was not built at $helper_source"
             exit 1
           fi
           mkdir -p "$(dirname "$helper_destination")"
           rm -rf "$helper_destination"
           ditto "$helper_source" "$helper_destination"
-          if [ ! -x "$helper_destination/Contents/MacOS/VikeyLoginHelper" ]; then
+          if [ ! -x "$helper_destination/Contents/MacOS/Vikey12LoginHelper" ]; then
             echo "error: embedded login helper executable is missing"
             exit 1
           fi
           helper_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$helper_destination/Contents/Info.plist")
-          if [ "$helper_id" != "com.devuap.vikey.loginhelper" ]; then
+          if [ "$helper_id" != "com.vikey.monterey.loginhelper" ]; then
             echo "error: unexpected login helper bundle identifier: $helper_id"
             exit 1
           fi
@@ -54,34 +53,31 @@ targets:
         excludes:
           - "LoginItemHelper/**"
       - path: Engine
-        excludes:
-          - "platforms/win32.h"
-          - "platforms/linux.h"
     settings:
       base:
-        PRODUCT_NAME: Vikey
-        PRODUCT_BUNDLE_IDENTIFIER: com.devuap.vikey
+        PRODUCT_NAME: Vikey12
+        PRODUCT_BUNDLE_IDENTIFIER: com.vikey.monterey
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/Vikey.entitlements
-        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: YES
         SWIFT_OBJC_BRIDGING_HEADER: App/Core/Vikey-Bridging-Header.h
         HEADER_SEARCH_PATHS: ["$(SRCROOT)/Engine", "$(SRCROOT)/Engine/platforms"]
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         COMBINE_HIDPI_IMAGES: YES
 
-  VikeyLoginHelper:
+  Vikey12LoginHelper:
     type: application
     platform: macOS
     sources:
       - path: App/LoginItemHelper
     settings:
       base:
-        PRODUCT_NAME: VikeyLoginHelper
-        PRODUCT_BUNDLE_IDENTIFIER: com.devuap.vikey.loginhelper
+        PRODUCT_NAME: Vikey12LoginHelper
+        PRODUCT_BUNDLE_IDENTIFIER: com.vikey.monterey.loginhelper
         INFOPLIST_FILE: App/LoginItemHelper/Info.plist
         MACOSX_DEPLOYMENT_TARGET: "12.0"
-        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: YES
         SKIP_INSTALL: YES
         GENERATE_INFOPLIST_FILE: NO

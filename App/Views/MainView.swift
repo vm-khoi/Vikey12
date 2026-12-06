@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Vikey's one window: the language switch on top, the hotkey, then the settings in cards that fold. A closed card
+/// Vikey12's one window: the language switch on top, the hotkey, then the settings in cards that fold. A closed card
 /// says in one line what's on; the window remembers which cards are open.
 struct MainView: View {
     @EnvironmentObject var state: AppState
@@ -25,20 +25,20 @@ struct MainView: View {
 
     var body: some View {
         page
-        .alert("Vikey chưa được phép đọc địa chỉ trang web", isPresented: $browserDenied) {
+        .alert("Vikey12 chưa được phép đọc địa chỉ trang web", isPresented: $browserDenied) {
             Button("Mở Cài đặt hệ thống") {
                 NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)
             }
             Button("Để sau", role: .cancel) {}
         } message: {
-            Text("Vào Quyền riêng tư & Bảo mật › Tự động hoá, bật trình duyệt của bạn dưới Vikey, rồi bật lại tuỳ chọn này.")
+            Text("Vào Quyền riêng tư & Bảo mật › Tự động hoá, bật trình duyệt của bạn dưới Vikey12, rồi bật lại tuỳ chọn này.")
         }
-        .alert(removingLoginItem ? "Xoá Vikey khỏi mục đăng nhập" : "Thêm Vikey vào mục đăng nhập", isPresented: $loginInstructions) {
+        .alert(removingLoginItem ? "Xoá Vikey12 khỏi mục đăng nhập" : "Thêm Vikey12 vào mục đăng nhập", isPresented: $loginInstructions) {
             Button("Đã hiểu", role: .cancel) {}
         } message: {
             Text(removingLoginItem
-                ? "Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập, chọn VikeyLoginHelper rồi bấm nút dấu trừ (−)."
-                : "Trên macOS 12, Vikey cần được thêm thủ công:\n1. Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập.\n2. Bấm dấu cộng (+).\n3. Trong cửa sổ chọn ứng dụng, bấm Cmd + Shift + G.\n4. Nhập đường dẫn /Applications/Vikey.app/Contents/Library/LoginItems/ rồi nhấn Enter.\n5. Chọn VikeyLoginHelper.app và bấm Mở. (Nếu Vikey nằm ở nơi khác, thay /Applications/Vikey.app bằng vị trí thực tế của ứng dụng.)\n\nSau đó Vikey sẽ tự mở khi bạn đăng nhập.")
+                ? "Mở Tuỳ chọn hệ thống › Người dùng & Nhóm › Mục đăng nhập, chọn Vikey12 Login Helper rồi bấm nút dấu trừ (−)."
+                : "Trên macOS 12, Vikey12 cần được thêm thủ công:\n1. Mở Tuỳ chọn hệ thống › Người dùng & Nhóm › Mục đăng nhập.\n2. Bấm dấu cộng (+).\n3. Trong cửa sổ chọn ứng dụng, bấm Cmd + Shift + G.\n4. Nhập đường dẫn /Applications/Vikey12.app/Contents/Library/LoginItems/ rồi nhấn Enter.\n5. Chọn Vikey12LoginHelper.app và bấm Mở. (Nếu Vikey12 nằm ở nơi khác, thay /Applications/Vikey12.app bằng vị trí thực tế của ứng dụng.)\n\nSau đó Vikey12 sẽ tự mở khi bạn đăng nhập.")
         }
     }
 
@@ -133,7 +133,7 @@ struct MainView: View {
                 .fixedSize()
                 Spacer(minLength: 28)
                 Toggle(isOn: Binding(get: { launchAtLogin }, set: { setLaunchAtLogin($0) })) {
-                    Tip("Mở Vikey khi đăng nhập", "Tự mở Vikey khi bạn đăng nhập vào máy Mac. Hỗ trợ macOS 12 trở lên.")
+                    Tip("Mở Vikey12 khi đăng nhập", "Tự mở Vikey12 khi bạn đăng nhập vào máy Mac. Hỗ trợ macOS 12 trở lên.")
                 }
                 .fixedSize()
                 Spacer(minLength: 0)
@@ -147,12 +147,12 @@ struct MainView: View {
             HStack(spacing: 0) {
                 Spacer(minLength: 0)
                 Toggle(isOn: flag($autoSwitch)) {
-                    Tip("Tự chuyển Anh/Việt", "Gõ một từ tiếng Anh khi đang ở tiếng Việt (hoặc ngược lại), Vikey tự sửa từ đó và chuyển chế độ. Bấm Xoá ngay sau đó để hoàn tác.")
+                    Tip("Tự chuyển Anh/Việt", "Gõ một từ tiếng Anh khi đang ở tiếng Việt (hoặc ngược lại), Vikey12 tự sửa từ đó và chuyển chế độ. Bấm Xoá ngay sau đó để hoàn tác.")
                 }
                 .fixedSize()
                 Spacer(minLength: 28)
                 Toggle(isOn: flag($smartSwitch)) {
-                    Tip("Nhớ theo ứng dụng", "Vikey nhớ bạn dùng tiếng Anh hay tiếng Việt ở mỗi ứng dụng và tự chuyển lại khi bạn quay về ứng dụng đó.")
+                    Tip("Nhớ theo ứng dụng", "Vikey12 nhớ bạn dùng tiếng Anh hay tiếng Việt ở mỗi ứng dụng và tự chuyển lại khi bạn quay về ứng dụng đó.")
                 }
                 .fixedSize()
                 Spacer(minLength: 0)
@@ -160,7 +160,7 @@ struct MainView: View {
             HStack(spacing: 0) {
                 Spacer(minLength: 0)
                 Toggle(isOn: flag($pauseAfterManual)) {
-                    Tip("Tạm dừng 5 giây", "Khi bạn tự bấm chuyển Anh/Việt, Vikey không tự chuyển trong 5 giây, để giữ đúng lựa chọn của bạn.")
+                    Tip("Tạm dừng 5 giây", "Khi bạn tự bấm chuyển Anh/Việt, Vikey12 không tự chuyển trong 5 giây, để giữ đúng lựa chọn của bạn.")
                 }
                 .fixedSize()
                 .disabled(autoSwitch == 0)
@@ -205,7 +205,7 @@ struct MainView: View {
                 }
                 .fixedSize()
                 Toggle(isOn: flag($restore)) {
-                    Tip("Trả lại phím khi sai", "Khi gõ xong một từ sai chính tả tiếng Việt, Vikey trả lại đúng các phím bạn đã gõ.")
+                    Tip("Trả lại phím khi sai", "Khi gõ xong một từ sai chính tả tiếng Việt, Vikey12 trả lại đúng các phím bạn đã gõ.")
                 }
                 .fixedSize()
                 .disabled(spelling == 0)
@@ -239,7 +239,7 @@ struct MainView: View {
     }
     private var excludedRows: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Trong các ứng dụng này Vikey không gõ tiếng Việt và không tự chuyển (hợp với phần mềm điều khiển máy từ xa). Phím chuyển Anh/Việt vẫn dùng được.")
+            Text("Trong các ứng dụng này Vikey12 không gõ tiếng Việt và không tự chuyển (hợp với phần mềm điều khiển máy từ xa). Phím chuyển Anh/Việt vẫn dùng được.")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .lineLimit(2)

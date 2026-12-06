@@ -1,6 +1,6 @@
-# Vikey decisions log
+# Vikey12 decisions log
 
-Product decisions for Vikey (tonyminibot/Vikey, based on OpenKey by Tuyen Mai), written as user stories.
+Historical product decisions for Vikey, the upstream project based on OpenKey by Tuyen Mai. This repository is the macOS-only Vikey12 fork; entries describing removed platforms, the website or removed services are retained as historical records, not current product scope.
 Each entry records what was asked, what was decided, and its status. Newest first.
 
 Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built yet), **Rejected**.

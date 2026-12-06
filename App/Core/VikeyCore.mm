@@ -1,6 +1,6 @@
 //
 //  VikeyCore.mm
-//  Vikey
+//  Vikey12
 //
 //  The keyboard core: the event tap callback that feeds the Telex engine, smart switch per
 //  app/website, and auto switch by typing.
@@ -25,7 +25,7 @@ static void PlaySwitchSound(int language) {
     [s play];
 }
 
-// Marks keystrokes Vikey posts itself, so the callback can skip them cheaply.
+// Marks keystrokes Vikey12 posts itself, so the callback can skip them cheaply.
 #define VIKEY_EVENT_TAG 0x0F341991
 #define VIKEY_BUNDLE [[NSBundle mainBundle] bundleIdentifier]
 
@@ -61,7 +61,7 @@ NSDictionary *keyStringToKeyCodeMap = @{
     @",": @43, @"<": @43, @".": @47, @">": @47, @"/": @44, @"?": @44
 };
 
-// Settings the engine reads (see Engine.h). Vikey keeps only what its settings expose;
+// Settings the engine reads (see Engine.h). Vikey12 keeps only what its settings expose;
 // everything else stays at the value that matches a modern Unicode Telex setup.
 // Emoji picker (App/Views/EmojiPicker.swift): its hotkey (0 = off), and while it is open keys pass through untouched
 static int vEmojiHotkey = 0;
@@ -288,10 +288,10 @@ extern "C" {
         }
     }
 
-    /// Reads Vikey's settings into the engine. Called at start and whenever a setting changes.
+    /// Reads Vikey12's settings into the engine. Called at start and whenever a setting changes.
     // ---- Excluded apps -------------------------------------------------------------------
     // "ExcludedApps" (UserDefaults, array of bundle ids; edited in the main window, remote-control apps listed by
-    // default): while one of them is in front Vikey passes every key through untouched, so no Vietnamese typing and
+    // default): while one of them is in front Vikey12 passes every key through untouched, so no Vietnamese typing and
     // no auto switch (typing there goes to another machine). The language hotkey still works.
     static NSSet<NSString*>* _excludedApps = nil;
     static bool _frontExcluded = false;

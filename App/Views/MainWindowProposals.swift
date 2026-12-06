@@ -22,7 +22,7 @@ enum MainWindowProposals {
         let size = host.fittingSize
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .closable, .miniaturizable],
                               backing: .buffered, defer: false)
-        window.title = "Vikey"
+        window.title = "Vikey12"
         window.contentView = host
         host.layoutSubtreeIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.4))
@@ -86,7 +86,7 @@ private func on(_ title: String, _ tip: String, _ v: Bool = true) -> some View {
     HStack { Tip("Phím mở bảng emoji", ""); Spacer(); HotkeyBox(text: "⌃⌘E") }
 }
 @ViewBuilder private func generalRows() -> some View {
-    on("Mở Vikey khi đăng nhập", "")
+    on("Mở Vikey12 khi đăng nhập", "")
 }
 
 

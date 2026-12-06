@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct VikeyApp: App {
+struct Vikey12App: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
@@ -14,12 +14,12 @@ struct VikeyApp: App {
     @CommandsBuilder
     private var appCommands: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("Giới thiệu về Vikey") { AboutPanel.show() }
+            Button("Giới thiệu về Vikey12") { AboutPanel.show() }
             Button("Ghi nhận") { Windows.acknowledgements.show() }
             Divider()
         }
         CommandGroup(replacing: .appSettings) {
-            Button("Mở Vikey…") { Windows.main.show() }
+            Button("Mở Vikey12…") { Windows.main.show() }
                 .keyboardShortcut(",")
         }
         CommandGroup(after: .windowList) {
@@ -49,10 +49,10 @@ enum QuitPrompt {
         let windowToClose = NSApp.keyWindow ?? NSApp.mainWindow
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "Bạn muốn đóng cửa sổ hay thoát Vikey?"
-        alert.informativeText = "Đóng cửa sổ sẽ giữ Vikey chạy trên thanh menu."
+        alert.messageText = "Bạn muốn đóng cửa sổ hay thoát Vikey12?"
+        alert.informativeText = "Đóng cửa sổ sẽ giữ Vikey12 chạy trên thanh menu."
         alert.addButton(withTitle: "Đóng cửa sổ")
-        alert.addButton(withTitle: "Thoát Vikey")
+        alert.addButton(withTitle: "Thoát Vikey12")
         alert.addButton(withTitle: "Huỷ")
 
         switch alert.runModal() {

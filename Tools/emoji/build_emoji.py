@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds App/Resources/Emoji.json for the emoji picker (Mac + iOS) from:
+"""Builds App/Resources/Emoji.json for the emoji picker (macOS) from:
   emojibase-data (MIT): the emoji list, order, groups, skin tones, Unicode version, English tags + GitHub shortcodes
   Unicode CLDR annotations (Unicode License): English and Vietnamese names + keywords
 Each entry: [emoji, group, version, en name, vi name, en keywords, vi keywords, [5 skin-tone variants] or 0, popularity,

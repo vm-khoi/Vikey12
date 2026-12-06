@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The emoji picker: a hotkey (off by default, set in the main window) opens a panel in the middle of the
 /// screen. Typing searches in English and Vietnamese (EmojiSearch.swift), arrows move, Return types the emoji
-/// into the app you were in, Esc closes. The panel never activates Vikey, so that app keeps its cursor.
+/// into the app you were in, Esc closes. The panel never activates Vikey12, so that app keeps its cursor.
 enum PrefEmoji {
     static let enabled = "EmojiPicker"      // 0/1, read by the core
     static let hotkey = "EmojiHotkey"       // Hotkey raw, 0 = not set

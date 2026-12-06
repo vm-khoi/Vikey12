@@ -157,21 +157,10 @@ extern int vTelexStyle;
  */
 bool vAutoSwitchFixDoubledKey(const Uint32* keys, const int& count);
 
-/**
- * For touch keyboards (fat-finger model): how likely each next key is after these letters of the
- * current word, from the dictionaries. out[0..25] = a..z, out[26] = the word ends here. Unnormalized
- * weights (occurrences per million). vietnamese: the Telex key list, else English. prefix: lowercase.
- */
-void vAutoSwitchNextKeyMass(const int& vietnamese, const char* prefix, double out[27]);
-
 /** Score (10·log10 per million) of the word these letters type: English as typed, or Vietnamese as
  *  typed in Telex (any tone order). -1000 when it isn't a word. rendered: the word's characters. */
 int vAutoSwitchWordScore(const int& vietnamese, const char* letters, Uint16* rendered, int* renderedLen);
 
-/** The most common dictionary entries starting with prefix (English words, or Vietnamese syllables as
- *  normalized Telex keys), best first. Returns how many. */
-/** Whether these keys, typed in Telex, spell a valid Vietnamese syllable (spelling rules, not the list). */
-bool vAutoSwitchIsVietnameseSpelling(const char* letters);
 /** Early Switch (D28): 1 = the word can only be Vietnamese, 0 = only English, -1 = either or neither. */
 int vAutoSwitchWordSide(const Uint32* keys, const int& count);
 /** The side of the word just finished in Vietnamese mode with nothing to fix (set at its space), -1 if none. */
@@ -180,8 +169,6 @@ extern int vAutoSwitchLastSide;
 void vAutoSwitchSetBigrams(const char* path, const float& weight, const int& minCount);
 /** Word triples for ties (D34, experiment): "w1<TAB>w2<TAB>w3<TAB>count" lines; tried before word pairs. */
 void vAutoSwitchSetTrigrams(const char* path, const float& weight, const int& minCount);
-
-int vAutoSwitchCompletions(const int& vietnamese, const char* prefix, char out[][32], int* scores, const int& maxOut);
 
 /**
  * Call this function first to receive data pointer

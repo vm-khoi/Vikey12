@@ -27,8 +27,7 @@ static vector<Uint8> _charKeyCode = {
 static vector<Uint8> _breakCode = {
     KEY_ESC, KEY_TAB, KEY_ENTER, KEY_RETURN, KEY_LEFT, KEY_RIGHT, KEY_DOWN, KEY_UP, KEY_COMMA, KEY_DOT,
     KEY_SLASH, KEY_SEMICOLON, KEY_QUOTE, KEY_BACK_SLASH, KEY_MINUS, KEY_EQUALS, KEY_BACKQUOTE, KEY_TAB
-    // The engine always uses the macOS key codes (platforms/mac.h); every platform layer maps its own
-    // codes to these (Windows: VK_* -> KEY_*, with Insert/Home/End/Delete/PgUp/PgDn sent as KEY_ESC).
+    // The engine uses the native macOS key codes defined in platforms/mac.h.
 };
 
 
@@ -2494,39 +2493,7 @@ static int asLowerBound(const char* words, const unsigned int* offsets, int coun
     return lo;
 }
 
-/** Words of the list that start with prefix: [first, last). */
-static void asPrefixRange(const char* words, const unsigned int* offsets, int count, const char* prefix, int len, int& first, int& last) {
-    char hiKey[AS_KEY_LEN + 2];
-    first = asLowerBound(words, offsets, count, prefix, len);
-    memcpy(hiKey, prefix, len);
-    hiKey[len] = '\x7f'; hiKey[len + 1] = 0;           //just after every word with this prefix
-    last = asLowerBound(words, offsets, count, hiKey, len + 1);
-}
-
-void vAutoSwitchNextKeyMass(const int& vietnamese, const char* prefix, double out[27]) {
-    static double* enCum = asCumulative(kAutoSwitchEnScores, kAutoSwitchEnCount);
-    static double* vnCum = asCumulative(kAutoSwitchVnScores, kAutoSwitchVnCount);
-    const char* words = vietnamese ? kAutoSwitchVnWords : kAutoSwitchEnWords;
-    const unsigned int* offsets = vietnamese ? kAutoSwitchVnOffsets : kAutoSwitchEnOffsets;
-    const signed char* scores = vietnamese ? kAutoSwitchVnScores : kAutoSwitchEnScores;
-    int count = vietnamese ? kAutoSwitchVnCount : kAutoSwitchEnCount;
-    double* cum = vietnamese ? vnCum : enCum;
-    int len = (int)strlen(prefix);
-    for (int i = 0; i < 27; i++) out[i] = 0;
-    if (len >= AS_KEY_LEN - 2) return;
-    char key[AS_KEY_LEN + 2];
-    memcpy(key, prefix, len);
-    for (int c = 0; c < 26; c++) {
-        key[len] = 'a' + c; key[len + 1] = 0;
-        int a, b;
-        asPrefixRange(words, offsets, count, key, len + 1, a, b);
-        out[c] = cum[b] - cum[a];
-    }
-    int s = asLookup(words, offsets, scores, count, prefix);   //the prefix is a whole word: the word can end here
-    out[26] = s == AS_MISSING ? 0 : pow(10.0, s / 10.0);
-}
-
-// ---- Dictionary access for suggestions and auto-correct (D26) ------------------------------------
+// ---- Dictionary access for auto-switch decisions ------------------------------------
 
 static Uint16 asKeyOfLetter(char c) {
     static const Uint16 k[26] = {KEY_A,KEY_B,KEY_C,KEY_D,KEY_E,KEY_F,KEY_G,KEY_H,KEY_I,KEY_J,KEY_K,KEY_L,KEY_M,KEY_N,
@@ -2561,45 +2528,6 @@ int vAutoSwitchWordScore(const int& vietnamese, const char* letters, Uint16* ren
         if (vn != AS_MISSING && rendered && renderedLen) { for (int i = 0; i < n; i++) rendered[i] = letters[i]; *renderedLen = n; }
     }
     return vn;
-}
-
-int vAutoSwitchCompletions(const int& vietnamese, const char* prefix, char out[][32], int* scores, const int& maxOut) {
-    const char* words = vietnamese ? kAutoSwitchVnWords : kAutoSwitchEnWords;
-    const unsigned int* offsets = vietnamese ? kAutoSwitchVnOffsets : kAutoSwitchEnOffsets;
-    const signed char* sc = vietnamese ? kAutoSwitchVnScores : kAutoSwitchEnScores;
-    int count = vietnamese ? kAutoSwitchVnCount : kAutoSwitchEnCount;
-    int len = (int)strlen(prefix);
-    if (len == 0 || len >= 30) return 0;
-    int a, b;
-    asPrefixRange(words, offsets, count, prefix, len, a, b);
-    int n = 0;
-    for (int i = a; i < b; i++) {
-        int s = sc[i];
-        if (n == maxOut && s <= scores[n - 1]) continue;
-        const char* w = words + offsets[i];
-        if (strlen(w) >= 32) continue;
-        int pos = n < maxOut ? n++ : n - 1;
-        while (pos > 0 && scores[pos - 1] < s) { strcpy(out[pos], out[pos - 1]); scores[pos] = scores[pos - 1]; pos--; }
-        strcpy(out[pos], w); scores[pos] = s;
-    }
-    return n;
-}
-
-bool vAutoSwitchIsVietnameseSpelling(const char* letters) {
-    int n = (int)strlen(letters);
-    if (n == 0 || n >= AS_KEY_LEN - 1) return false;
-    Uint32 keys[AS_KEY_LEN];
-    for (int i = 0; i < n; i++) { keys[i] = asKeyOfLetter(letters[i]); if (!keys[i] && letters[i] != 'a') return false; }
-    AsEngineState saved;
-    asSaveState(saved);
-    _spaceCount = 0;
-    startNewSession();
-    for (int x = 0; x < n; x++) vKeyHandleEvent(vKeyEvent::Keyboard, vKeyEventState::KeyDown, (Uint16)keys[x], 0, false);
-    bool savedTemp = tempDisableKey;
-    checkSpelling(true);
-    bool valid = !tempDisableKey && !savedTemp;
-    asRestoreState(saved);
-    return valid;
 }
 
 /** Early Switch (D28): which language a finished word can only be. 1 = only Vietnamese (a Vietnamese reading,
