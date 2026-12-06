@@ -34,13 +34,11 @@ jobs:
           test -x "$helper/Contents/MacOS/Vikey12LoginHelper"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$helper/Contents/Info.plist" | grep -Fx 'com.vikey.monterey.loginhelper'
       - name: Package app bundle for Actions artifact
-        if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p artifact
           ditto build/Build/Products/Release/Vikey12.app artifact/Vikey12.app
           test -x artifact/Vikey12.app/Contents/Library/LoginItems/Vikey12LoginHelper.app/Contents/MacOS/Vikey12LoginHelper
       - name: Upload macOS 12 ZIP
-        if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Vikey12-macOS-12
