@@ -96,11 +96,8 @@ enum LaunchAtLogin {
             }
         }
 
-        let changed = SMLoginItemSetEnabled(legacyHelperIdentifier as CFString, on)
-        guard changed else {
-            NSLog("Vikey: legacy launch at login change failed")
-            return false
-        }
+        // macOS 12's Login Items UI is the reliable way to add the embedded helper.
+        // Keep the user's requested state for the checkbox; MainView explains the manual step.
         UserDefaults.standard.set(on, forKey: legacyEnabledKey)
         return true
 

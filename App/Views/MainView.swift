@@ -19,6 +19,8 @@ struct MainView: View {
     @AppStorage(PrefEmoji.hotkey) private var emojiKey = 0
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var browserDenied = false
+    @State private var loginInstructions = false
+    @State private var removingLoginItem = false
     @State private var excluded = ExcludedApps.all
 
     var body: some View {
@@ -30,6 +32,13 @@ struct MainView: View {
             Button("Để sau", role: .cancel) {}
         } message: {
             Text("Vào Quyền riêng tư & Bảo mật › Tự động hoá, bật trình duyệt của bạn dưới Vikey, rồi bật lại tuỳ chọn này.")
+        }
+        .alert(removingLoginItem ? "Xoá Vikey khỏi mục đăng nhập" : "Thêm Vikey vào mục đăng nhập", isPresented: $loginInstructions) {
+            Button("Đã hiểu", role: .cancel) {}
+        } message: {
+            Text(removingLoginItem
+                ? "Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập, chọn VikeyLoginHelper rồi bấm nút dấu trừ (−)."
+                : "Trên macOS 12, Vikey cần được thêm thủ công:\n1. Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập.\n2. Bấm dấu cộng (+).\n3. Trong Finder, mở thư mục Ứng dụng, bấm chuột phải vào Vikey.app và chọn Hiển thị nội dung gói.\n4. Mở Contents › Library › LoginItems và chọn VikeyLoginHelper.app.\n\nSau đó Vikey sẽ tự mở khi bạn đăng nhập.")
         }
     }
 
@@ -50,7 +59,7 @@ struct MainView: View {
         }
         .frame(maxWidth: 520, alignment: .top)
         .padding(16)
-        .frame(width: 552, height: 250, alignment: .top)
+        .frame(width: 552, height: 340, alignment: .top)
     }
 
     @ViewBuilder private var settingsForm: some View {
@@ -123,7 +132,7 @@ struct MainView: View {
                 }
                 .fixedSize()
                 Spacer(minLength: 28)
-                Toggle(isOn: Binding(get: { launchAtLogin }, set: { LaunchAtLogin.set($0); launchAtLogin = LaunchAtLogin.isEnabled })) {
+                Toggle(isOn: Binding(get: { launchAtLogin }, set: { setLaunchAtLogin($0) })) {
                     Tip("Mở Vikey khi đăng nhập", "Tự mở Vikey khi bạn đăng nhập vào máy Mac. Hỗ trợ macOS 12 trở lên.")
                 }
                 .fixedSize()
@@ -271,6 +280,15 @@ struct MainView: View {
             .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    private func setLaunchAtLogin(_ on: Bool) {
+        _ = LaunchAtLogin.set(on)
+        launchAtLogin = LaunchAtLogin.isEnabled
+        if #unavailable(macOS 13.0) {
+            removingLoginItem = !on
+            loginInstructions = true
+        }
     }
 
     /// Turning per-site memory on asks for the browser permission right away.
