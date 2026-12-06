@@ -38,7 +38,7 @@ struct MainView: View {
         } message: {
             Text(removingLoginItem
                 ? "Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập, chọn VikeyLoginHelper rồi bấm nút dấu trừ (−)."
-                : "Trên macOS 12, Vikey cần được thêm thủ công:\n1. Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập.\n2. Bấm dấu cộng (+).\n3. Trong cửa sổ chọn ứng dụng, bấm Cmd + Shift + G.\n4. Nhập đường dẫn /Applications/Vikey.app/Contents/Library/LoginItems/ rồi nhấn Enter.\n5. Chọn VikeyLoginHelper.app và bấm Mở. (Nếu Vikey nằm ở nơi khác, thay /Applications/Vikey.app bằng vị trí thực tế của ứng dụng.)\n\nSau đó Vikey sẽ tự mở khi bạn đăng nhập.")
+                : "Trên macOS 12, Vikey cần được thêm thủ công:\n1. Mở Cài đặt hệ thống › Người dùng & Nhóm › Mục đăng nhập.\n2. Bấm dấu cộng (+).\n3. Trong Finder, mở thư mục Ứng dụng, bấm chuột phải vào Vikey.app và chọn Hiển thị nội dung gói.\n4. Mở Contents › Library › LoginItems và chọn VikeyLoginHelper.app.\n\nSau đó Vikey sẽ tự mở khi bạn đăng nhập.")
         }
     }
 
@@ -59,7 +59,7 @@ struct MainView: View {
         }
         .frame(maxWidth: 520, alignment: .top)
         .padding(16)
-        .frame(width: 552, height: 300, alignment: .top)
+        .frame(width: 552, height: 340, alignment: .top)
     }
 
     @ViewBuilder private var settingsForm: some View {
