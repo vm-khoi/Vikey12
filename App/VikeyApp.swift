@@ -22,6 +22,12 @@ struct VikeyApp: App {
             Button("Mở Vikey…") { Windows.main.show() }
                 .keyboardShortcut(",")
         }
+        CommandGroup(after: .windowList) {
+            Button("Đóng cửa sổ") {
+                (NSApp.keyWindow ?? NSApp.mainWindow)?.close()
+            }
+            .keyboardShortcut("w")
+        }
         CommandGroup(replacing: .appTermination) {
             Button("Thoát") {
                 if NSApp.currentEvent?.type == .keyDown && NSApp.currentEvent?.modifierFlags.contains(.command) == true {
